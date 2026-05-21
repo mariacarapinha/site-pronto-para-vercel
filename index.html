@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do Caos à Qualidade | Grupo #9</title>
+  <style>
+    :root{
+      --azul:#4f6fdc;
+      --azul-escuro:#24315f;
+      --rosa:#d84faf;
+      --amarelo:#ffd743;
+      --creme:#fff6d8;
+      --branco:#ffffff;
+      --cinza:#f5f6fb;
+      --texto:#1f2440;
+      --sombra:0 18px 45px rgba(31,36,64,.14);
+      --raio:28px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    html{scroll-behavior:smooth}
+
+    body{
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:linear-gradient(135deg,#f8f7ff 0%,#fff9e6 45%,#f7fbff 100%);
+      color:var(--texto);
+      line-height:1.65;
+    }
+
+    .topbar{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      z-index:50;
+      backdrop-filter: blur(14px);
+      background:rgba(255,255,255,.88);
+      border-bottom:1px solid rgba(79,111,220,.15);
+      padding:12px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+      letter-spacing:.2px;
+      color:var(--azul-escuro);
+      white-space:nowrap;
+    }
+
+    .logo{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--azul),var(--rosa));
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-size:22px;
+      box-shadow:0 10px 24px rgba(79,111,220,.25);
+    }
+
+
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:14px;
+      display:block;
+    }
+
+    nav{
+      display:flex;
+      gap:10px;
+      overflow-x:auto;
+      padding-bottom:2px;
+      max-width:78vw;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:var(--azul-escuro);
+      font-size:13px;
+      font-weight:800;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(79,111,220,.08);
+      white-space:nowrap;
+      transition:.2s;
+    }
+
+    nav a:hover{
+      background:var(--azul);
+      color:#fff;
+      transform:translateY(-1px);
+    }
+
+    .page{
+      min-height:100vh;
+      padding:110px 7vw 70px;
+      display:flex;
+      align-items:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:1180px;
+      margin:0 auto;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:44px;
+      align-items:center;
+    }
+
+    .hero-card{
+      background:var(--branco);
+      border-radius:36px;
+      padding:46px;
+      box-shadow:var(--sombra);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      width:280px;
+      height:280px;
+      border-radius:50%;
+      background:rgba(255,215,67,.35);
+      right:-90px;
+      top:-90px;
+    }
+
+    .label{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      border-radius:999px;
+      background:rgba(216,79,175,.12);
+      color:var(--rosa);
+      font-weight:900;
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.8px;
+      margin-bottom:22px;
+    }
+
+    h1{
+      font-size:clamp(44px,7vw,86px);
+      line-height:.95;
+      color:var(--azul);
+      text-transform:uppercase;
+      letter-spacing:-3px;
+      margin-bottom:22px;
+      text-shadow:5px 5px 0 rgba(255,215,67,.65);
+    }
+
+    h2{
+      font-size:clamp(32px,4vw,54px);
+      line-height:1.05;
+      color:var(--azul-escuro);
+      margin-bottom:18px;
+      letter-spacing:-1.5px;
+    }
+
+    h3{
+      font-size:23px;
+      margin:24px 0 10px;
+      color:var(--azul);
+    }
+
+    p{font-size:17px;margin-bottom:14px}
+
+    .subtitle{
+      font-size:21px;
+      color:#4a5074;
+      max-width:720px;
+    }
+
+    .cover-visual{
+      min-height:520px;
+      border-radius:40px;
+      box-shadow:var(--sombra);
+      overflow:hidden;
+      background:transparent;
+      padding:0;
+    }
+
+    .cover-visual::before{
+      content:none;
+    }
+
+    .cover-visual img{
+      width:100%;
+      height:100%;
+      min-height:520px;
+      object-fit:cover;
+      display:block;
+      border-radius:40px;
+    }
+
+    .section-card{
+      background:rgba(255,255,255,.94);
+      border-radius:var(--raio);
+      padding:42px;
+      box-shadow:var(--sombra);
+      border:1px solid rgba(79,111,220,.13);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+      margin-top:24px;
+    }
+
+    .grid.two{grid-template-columns:repeat(2,1fr)}
+
+    .mini-card{
+      background:var(--cinza);
+      border-radius:22px;
+      padding:22px;
+      border:1px solid rgba(79,111,220,.12);
+    }
+
+    .mini-card strong{
+      display:block;
+      color:var(--azul);
+      font-size:18px;
+      margin-bottom:8px;
+    }
+
+    ul{
+      padding-left:20px;
+      margin:12px 0 4px;
+    }
+
+    li{margin-bottom:8px}
+
+    .timeline{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:16px;
+      margin-top:26px;
+    }
+
+    .step{
+      background:linear-gradient(180deg,#fff,var(--creme));
+      border-radius:24px;
+      padding:22px;
+      border:2px solid rgba(255,215,67,.65);
+      position:relative;
+    }
+
+    .num{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      background:var(--rosa);
+      color:#fff;
+      font-weight:900;
+      display:grid;
+      place-items:center;
+      margin-bottom:12px;
+    }
+
+    .quote{
+      border-left:6px solid var(--rosa);
+      background:rgba(216,79,175,.08);
+      padding:22px;
+      border-radius:18px;
+      font-size:18px;
+      margin:22px 0;
+      font-weight:650;
+    }
+
+    .references{
+      font-size:14px;
+      background:#f4f5fb;
+      padding:18px;
+      border-radius:18px;
+      margin-top:20px;
+    }
+
+    .footer-note{
+      margin-top:26px;
+      font-size:14px;
+      color:#626986;
+    }
+
+    .color-split{
+      background:
+        linear-gradient(110deg, rgba(79,111,220,.12) 0 45%, transparent 45%),
+        linear-gradient(180deg,#fff,#fff9e6);
+    }
+
+    .button-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:28px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      padding:14px 20px;
+      border-radius:999px;
+      background:var(--azul);
+      color:#fff;
+      font-weight:900;
+      box-shadow:0 12px 25px rgba(79,111,220,.25);
+    }
+
+    .btn.secondary{background:var(--rosa)}
+
+
+    .cover-green{
+      background:linear-gradient(135deg,#dff7e8 0%,#effff4 50%,#d7f4df 100%);
+    }
+@media(max-width:920px){
+      .topbar{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+  
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:14px;
+      display:block;
+    }
+
+    nav{max-width:100%}
+
+      .page{padding:150px 22px 56px}
+
+      .hero,
+      .grid,
+      .grid.two,
+      .timeline{
+        grid-template-columns:1fr;
+      }
+
+      .cover-visual{min-height:430px}
+
+      .section-card,
+      .hero-card{padding:28px}
+
+      h1{letter-spacing:-2px}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="logo"><img src="foto_logo_grupo.jpeg" alt="Foto do grupo"></div> Do Caos à Qualidade</div>
+    <nav>
+      <a href="#capa">Capa</a>
+      <a href="#video-principal">Vídeo</a>
+      <a href="#qualidade">Conceito de Qualidade</a>
+      <a href="#artigos">Investigação Científica</a>
+      <a href="#reflexao">Sustentabilidade Empresarial</a>
+      <a href="#normas">Normas ISO</a>
+      <a href="#pca">PCA</a>
+      <a href="#ambiente">Problemas Ambientais</a>
+      <a href="#episodio">Episódio Temático</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#podcast">Podcast</a>
+      <a href="#tiktok">TikTok</a>
+      <a href="#referencias">Referências</a>
+      <a href="#ia">Uso de IA</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="capa" class="page cover-green">
+      <div class="container hero">
+        <div class="hero-card">
+        <h1>Do Caos à Qualidade</h1>
+          <p class="subtitle">Website académico sobre qualidade, sustentabilidade, melhoria contínua e comunicação digital, organizado em páginas temáticas a partir dos trabalhos desenvolvidos pelo grupo.</p>
+          <div class="button-row">
+            <a class="btn" href="#qualidade">Explorar conteúdos</a>
+          </div>
+          <p class="footer-note">Universidade de Évora | Gestão da Qualidade e Sustentabilidade<br>Daniela Ferreira | Joana Garcia | Maria Carapinha | Rita Letras</p>
+        </div>
+
+        <div class="cover-visual">
+          <img src="foto_grupo_capa.jpeg" alt="Fotografia do grupo Do Caos à Qualidade">
+        </div>
+      </div>
+    </section>
+
+
+    <section id="video-principal" class="page color-split">
+      <div class="container section-card">
+        <h2>Apresentação do Grupo</h2>
+        <p>Esta página reúne o vídeo principal do grupo. Clica no botão de reprodução para o vídeo começar a dar diretamente dentro do site.</p>
+
+        <div class="mini-card" style="margin-top:24px;">
+          <strong>Ver vídeo no site</strong>
+          <video controls preload="metadata" playsinline style="width:100%; max-height:720px; border-radius:22px; margin-top:12px; box-shadow:0 12px 28px rgba(31,36,64,.16); background:#000;">
+            <source src="podcast_grupo9.mp4" type="video/mp4">
+            O teu navegador não suporta a reprodução deste ficheiro de vídeo.
+          </video>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="qualidade" class="page color-split">
+      <div class="container section-card">
+        <h2>Conceito de Qualidade: Evolução e Definição Integrada</h2>
+        <p>A qualidade é apresentada como um conceito em evolução. Inicialmente, estava ligada à inspeção do produto final e à deteção de defeitos. Mais tarde, passou a integrar o controlo da qualidade, a garantia da qualidade e, finalmente, a Gestão da Qualidade Total, onde toda a organização participa na melhoria dos processos.</p>
+        <p>Atualmente, a qualidade não se limita ao cumprimento de especificações técnicas. Inclui também a satisfação das partes interessadas, a melhoria contínua, a responsabilidade social e ambiental, a competitividade e o desenvolvimento sustentável.</p>
+
+        <div class="grid">
+          <div class="mini-card"><strong>Inspeção</strong>Identificação de defeitos e avaliação do produto final.</div>
+          <div class="mini-card"><strong>Garantia da qualidade</strong>Procedimentos padronizados para assegurar conformidade.</div>
+          <div class="mini-card"><strong>Gestão total</strong>Participação de toda a organização na melhoria contínua.</div>
+        </div>
+
+        <div class="quote">Qualidade é a capacidade de uma organização, produto, serviço ou processo satisfazer necessidades e expectativas de forma consistente, promovendo conformidade, melhoria contínua e responsabilidade social e ambiental.</div>
+      </div>
+    </section>
+
+    <section id="artigos" class="page">
+      <div class="container section-card">
+        <h2>Investigação Científica sobre Qualidade</h2>
+        <p>Esta página reúne a pesquisa científica feita pelo grupo e mostra que a qualidade pode ser estudada através de várias perspetivas: satisfação do cliente, valor percebido, cumprimento de especificações, melhoria contínua, desempenho organizacional e qualidade de vida.</p>
+
+        <div class="grid">
+          <div class="mini-card">
+            <strong>Qualidade e TQM</strong>
+            <p>O artigo sobre perceções dos conceitos de qualidade e Gestão pela Qualidade Total mostra que a qualidade pode significar satisfação do cliente, valor e cumprimento de especificações.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Melhoria contínua</strong>
+            <p>O artigo “A busca pela qualidade” associa a qualidade à formação profissional, à organização do serviço, à produção científica e à procura de padrões elevados de desempenho.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Qualidade de vida</strong>
+            <p>O estudo sobre qualidade de vida apresenta uma visão multidimensional, integrando saúde, bem-estar psicológico, relações sociais e dimensões subjetivas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reflexao" class="page color-split">
+      <div class="container section-card">
+        <h2>Sustentabilidade Empresarial: o Caso COVIPOR</h2>
+        <p>A reflexão crítica analisa a forma como a COVIPOR integra a sustentabilidade na sua gestão, com destaque para a redução de desperdícios, a otimização de recursos e a eficiência energética. Esta abordagem aproxima-se da lógica do <em>triple bottom line</em>, onde o desempenho empresarial deve considerar dimensões económicas, ambientais e sociais.</p>
+        <p>O caso também evidencia a importância dos indicadores de desempenho sustentável, como consumo de água, energia, gestão de resíduos, segurança e bem-estar dos colaboradores. No entanto, a análise sublinha que a eficácia destes indicadores depende da sua integração nas decisões estratégicas e operacionais.</p>
+
+        <div class="grid two">
+          <div class="mini-card"><strong>Pontos fortes</strong>Integração da sustentabilidade nas operações, redução de desperdícios e preocupação com impacto ambiental e social.</div>
+          <div class="mini-card"><strong>Limitações</strong>Falta de informação sobre sistemas formalizados, certificações e uso efetivo dos indicadores na tomada de decisão.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="normas" class="page">
+      <div class="container section-card">
+        <h2>Normas ISO: Qualidade, Ambiente e Certificação</h2>
+        <p>A ISO 9001:2015 orienta as organizações para a gestão da qualidade, com base em sete princípios: foco no cliente, liderança, comprometimento das pessoas, abordagem por processos, melhoria, tomada de decisão baseada em evidências e gestão de relacionamentos.</p>
+        <p>A ISO 14001:2015 está ligada à gestão ambiental e exige que as organizações identifiquem aspetos e impactos ambientais, controlem operações, avaliem desempenho e adotem medidas de melhoria.</p>
+
+        <div class="grid two">
+          <div class="mini-card">
+            <strong>The Navigator Company</strong>
+            <p>Exemplo de aplicação da ISO 9001:2015 para garantir padrões consistentes de brancura, resistência e qualidade de impressão no papel produzido.</p>
+          </div>
+          <div class="mini-card">
+            <strong>EDP</strong>
+            <p>Exemplo associado à ISO 14001:2015, com monitorização de impactos ambientais, gestão de resíduos, controlo de emissões e proteção da biodiversidade.</p>
+          </div>
+        </div>
+
+        <p class="references">Entidades certificadoras referidas nos trabalhos: APCER, SGS, Bureau Veritas, AENOR e IPAC.</p>
+      </div>
+    </section>
+
+
+    <section id="pca" class="page">
+      <div class="container section-card">
+        <h2>PCA: Planear, Controlar e Agir para Melhorar</h2>
+        <p>O PCA pode ser entendido como uma lógica de melhoria contínua aplicada à gestão da qualidade. A sua ideia central é simples: antes de melhorar qualquer processo, é necessário planear o que se pretende alcançar, controlar os resultados obtidos e agir sobre os desvios identificados.</p>
+
+        <p>Esta abordagem aproxima-se da lógica do ciclo PDCA, muito utilizada nos sistemas de gestão da qualidade. No contexto do trabalho, o PCA ajuda a transformar o “caos” em organização, porque obriga a definir objetivos, acompanhar o desempenho e corrigir falhas antes que estas se tornem problemas maiores.</p>
+
+        <div class="grid">
+          <div class="mini-card">
+            <strong>Planear</strong>
+            <p>Definir objetivos, organizar tarefas, distribuir responsabilidades e antecipar recursos necessários. No contexto universitário, isto significa não deixar tudo para a última hora.</p>
+          </div>
+
+          <div class="mini-card">
+            <strong>Controlar</strong>
+            <p>Acompanhar o progresso, verificar se os prazos estão a ser cumpridos e perceber se o trabalho está alinhado com os requisitos definidos.</p>
+          </div>
+
+          <div class="mini-card">
+            <strong>Agir</strong>
+            <p>Corrigir erros, aplicar melhorias e ajustar métodos de trabalho. A ação permite aprender com falhas e melhorar resultados futuros.</p>
+          </div>
+        </div>
+
+        <div class="quote">O PCA mostra que a qualidade não surge apenas no resultado final; ela constrói-se através de planeamento, controlo e melhoria constante.</div>
+
+        <p>Aplicado à sustentabilidade, o PCA também permite reduzir desperdícios, melhorar a utilização de recursos e criar hábitos mais responsáveis. Assim, a qualidade e a sustentabilidade deixam de ser ideias abstratas e passam a ser práticas concretas no dia a dia.</p>
+      </div>
+    </section>
+
+
+    <section id="ambiente" class="page color-split">
+      <div class="container section-card">
+        <h2>Problemas Ambientais e Mapa Conceptual</h2>
+        <p>Com base na Agência Portuguesa do Ambiente, o grupo analisou vários problemas ambientais e organizou a informação num mapa conceptual. A ideia central é compreender as causas, os impactos e as soluções associadas à poluição e à gestão sustentável dos recursos.</p>
+
+        <div class="grid">
+          <div class="mini-card"><strong>Poluição atmosférica</strong>Emissões de SO₂, NOx, COVNM, NH₃ e PM2,5, com metas de redução até 2030.</div>
+          <div class="mini-card"><strong>Poluição hídrica</strong>Uso excessivo da água, descargas poluentes, alterações nos ecossistemas e necessidade de reutilização.</div>
+          <div class="mini-card"><strong>Poluição sonora</strong>Ruído urbano, tráfego, impactos na saúde, no sono e na qualidade de vida.</div>
+          <div class="mini-card"><strong>Paisagem</strong>Consumo sustentável, economia circular, ecodesign e redução de plásticos descartáveis.</div>
+          <div class="mini-card"><strong>Resíduos</strong>Prevenção, reutilização, reciclagem, valorização e eliminação responsável.</div>
+          <div class="mini-card"><strong>Soluções</strong>Educação ambiental, gestão eficiente, planeamento e mudança de hábitos.</div>
+        </div>
+
+        <div class="mini-card" style="margin-top:28px;">
+          <strong>Mapa conceptual ambiental</strong>
+          <p>O mapa conceptual organiza os principais problemas ambientais analisados pelo grupo, relacionando poluição atmosférica, poluição hídrica, ar e ruído, poluição da paisagem, consumo e gestão de resíduos.</p>
+          <img src="mapa_conceptual_ambiental.png" alt="Mapa conceptual sobre principais problemas ambientais" style="width:100%; border-radius:22px; margin-top:14px; box-shadow:0 12px 28px rgba(31,36,64,.16); background:#fff;">
+          <div class="button-row">
+            <a class="btn secondary" href="mapa_conceptual_ambiental.pdf" target="_blank" rel="noopener noreferrer">Abrir mapa em PDF</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="episodio" class="page">
+      <div class="container section-card">
+        <h2>Gestão pela Qualidade Total e Melhoria Contínua</h2>
+        <p>O episódio temático do podcast aborda a Gestão pela Qualidade Total, a melhoria contínua, a ISO 9001:2015, a certificação e a aplicação destes conceitos ao contexto académico. A linguagem é simples, dinâmica e próxima da realidade dos estudantes.</p>
+
+        <div class="grid">
+          <div class="mini-card"><strong>Qualidade</strong>Fazer bem desde o início, cumprir prazos, reduzir erros e diminuir o stress.</div>
+          <div class="mini-card"><strong>TQM</strong>Todos participam, há divisão de tarefas, organização e compromisso coletivo.</div>
+          <div class="mini-card"><strong>Melhoria contínua</strong>Aprender com erros, usar feedback e melhorar os resultados futuros.</div>
+        </div>
+
+        <div class="quote">“Qualidade não é fazer tudo perfeito; é tentar fazer melhor cada vez.”</div>
+      </div>
+    </section>
+
+
+    <section id="quiz" class="page color-split">
+      <div class="container section-card">
+        <h2>Quiz Interativo sobre Qualidade e Sustentabilidade</h2>
+        <p>Para tornar o website mais dinâmico, foi incluído um quiz no Kahoot. Esta atividade permite rever os principais conteúdos trabalhados pelo grupo de forma simples, rápida e interativa.</p>
+        <p>O quiz funciona como uma forma de consolidar os temas abordados ao longo do site, nomeadamente o conceito de qualidade, a melhoria contínua, a sustentabilidade, as normas ISO, os problemas ambientais e a aplicação destes temas ao contexto académico.</p>
+
+        <div class="grid two">
+          <div class="mini-card">
+            <strong>Objetivo</strong>
+            <p>Rever os principais conceitos de forma prática e verificar se os participantes compreenderam os conteúdos apresentados.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Formato</strong>
+            <p>Quiz digital no Kahoot, com acesso direto através de ligação externa.</p>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <a class="btn secondary" href="https://kahoot.it/challenge/02203365?challenge-id=3e5460b0-0e89-45e6-bb77-9d0b4a39d175_1775741897250" target="_blank" rel="noopener noreferrer">Abrir Quiz no Kahoot</a>
+        </div>
+
+        <p class="footer-note">Código do desafio: 02203365</p>
+      </div>
+    </section>
+
+    <section id="podcast" class="page color-split">
+      <div class="container section-card">
+        <h2>Podcast Universitário</h2>
+        <p><strong>Nome:</strong> Do Caos à Qualidade.</p>
+        <p><strong>Plataforma:</strong> Spotify, em formato áudio e vídeo.</p>
+        <p><strong>Local:</strong> Jardim Diana / Jardim Público de Évora.</p>
+        <p><strong>Formato:</strong> vídeo estilo podcast, com dinâmicas engraçadas, exemplos da vida estudantil e explicação simples dos conceitos.</p>
+        <p><strong>Descrição:</strong> um podcast que transforma confusão em organização e problemas em soluções, falando de qualidade e ambiente sem complicações.</p>
+
+        <div class="grid two podcast-videos" style="margin-top:30px;">
+          <div class="mini-card">
+            <strong>Podcast — Episódio 1</strong>
+            <p>Apresentação do podcast “Do Caos à Qualidade”. Clica no play para veres o vídeo dentro do site.</p>
+            <video controls preload="metadata" playsinline style="width:100%; max-height:720px; border-radius:22px; margin-top:12px; box-shadow:0 12px 28px rgba(31,36,64,.16); background:#000;">
+              <source src="podcast_episodio_1.mp4" type="video/mp4">
+              O teu navegador não suporta a reprodução deste vídeo.
+            </video>
+          </div>
+
+          <div class="mini-card">
+            <strong>Podcast — Episódio 2</strong>
+            <p>Gestão pela Qualidade Total e Melhoria Contínua. Clica no play para veres o vídeo dentro do site.</p>
+            <video controls preload="metadata" playsinline style="width:100%; max-height:720px; border-radius:22px; margin-top:12px; box-shadow:0 12px 28px rgba(31,36,64,.16); background:#000;">
+              <source src="podcast_episodio_2.mp4" type="video/mp4">
+              O teu navegador não suporta a reprodução deste vídeo.
+            </video>
+          </div>
+        </div>
+
+
+        <div class="grid two">
+          <div class="mini-card"><strong>Apresentação: Do Caos à Qualidade</strong>Introdução ao conceito de qualidade, melhoria contínua e ligação ao ambiente.</div>
+          <div class="mini-card"><strong>Gestão Total e Melhoria Contínua</strong>Discussão sobre TQM, ISO 9001, certificação e exemplos aplicados à universidade.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tiktok" class="page">
+      <div class="container section-card">
+        <h2>TikTok Universitário: Sustentabilidade no Estudo</h2>
+        <p><strong>Tema:</strong> sustentabilidade em contexto académico.</p>
+        <p><strong>Título:</strong> “Do caos à qualidade: como é que o caos universitário se pode tornar mais sustentável?”</p>
+        <p><strong>Publicação:</strong> TikTok.</p>
+        <p><strong>Gravação:</strong> 4 de maio de 2026, na Casa da Daniela.</p>
+        <p>O vídeo mostra como a vida universitária, muitas vezes associada a stress, desorganização e falta de tempo, pode tornar-se mais sustentável através de pequenas mudanças: preparar marmitas, reduzir impressões, usar apontamentos digitais, separar resíduos e planear melhor a semana.</p>
+
+
+        <div class="mini-card" style="margin-top:24px;">
+          <strong>Ver o TikTok</strong>
+          <p>Clica no botão de reprodução para veres o vídeo diretamente nesta página.</p>
+          <video controls preload="metadata" playsinline style="width:100%; max-height:720px; border-radius:22px; margin-top:12px; box-shadow:0 12px 28px rgba(31,36,64,.16); background:#000;">
+            <source src="tiktok_grupo9.mp4" type="video/mp4">
+            O teu navegador não suporta a reprodução deste ficheiro de vídeo.
+          </video>
+        </div>
+
+
+        <div class="timeline">
+          <div class="step"><div class="num">1</div><strong>Introdução ao caos</strong><p>Quarto desorganizado, estudo na véspera e texto: “Vida universitária = sobrevivência?”</p></div>
+          <div class="step"><div class="num">2</div><strong>O caos real</strong><p>Fast food, papéis acumulados, lixo, roupa espalhada e falta de organização.</p></div>
+          <div class="step"><div class="num">3</div><strong>Consciência</strong><p>Reflexão sobre a ideia de que universidade e sustentabilidade parecem incompatíveis.</p></div>
+          <div class="step"><div class="num">4</div><strong>Solução</strong><p>Organização, marmitas, apontamentos digitais, separação do lixo e planeamento.</p></div>
+          <div class="step"><div class="num">5</div><strong>Conclusão</strong><p>Mais organização significa mais qualidade, menos desperdício e maior sustentabilidade.</p></div>
+        </div>
+
+        <div class="quote">“Pequenas mudanças fazem a diferença.”</div>
+      </div>
+    </section>
+
+    <section id="referencias" class="page color-split">
+      <div class="container section-card">
+        <h2>Referências Bibliográficas</h2>
+        <p>As referências seguintes reúnem as principais fontes utilizadas no desenvolvimento dos conteúdos do site, organizadas de acordo com uma lógica académica e adaptadas ao trabalho realizado no âmbito da unidade curricular de Gestão da Qualidade e Sustentabilidade da Universidade de Évora.</p>
+
+        <div class="references">
+          <p><strong>Agência Portuguesa do Ambiente.</strong> (s.d.). <em>Água</em>. Estratégia Nacional de Educação Ambiental. https://apambiente.pt/estrategia-nacional-de-educacao-ambiental/pagina/agua</p>
+          <p><strong>Agência Portuguesa do Ambiente.</strong> (s.d.). <em>Ar e Ruído</em>. Estratégia Nacional de Educação Ambiental. https://apambiente.pt/estrategia-nacional-de-educacao-ambiental/pagina/ar-e-ruido</p>
+          <p><strong>Agência Portuguesa do Ambiente.</strong> (s.d.). <em>Produção e Gestão de Resíduos</em>. https://apambiente.pt/residuos/producao-e-gestao-de-residuos</p>
+          <p><strong>Agência Portuguesa do Ambiente.</strong> (2020). <em>Aviso 2020 — Produção e Consumo Sustentáveis</em>. Estratégia Nacional de Educação Ambiental.</p>
+          <p><strong>Agência Portuguesa do Ambiente.</strong> (2022, dezembro 9). <em>Objetivos nacionais de redução de emissões</em>. https://apambiente.pt/ar-e-ruido/objetivos-nacionais-de-reducao-de-emissoes</p>
+          <p><strong>APCER.</strong> (2024). <em>Certificação de sistemas de gestão</em>. https://www.apcergroup.com</p>
+          <p><strong>Bureau Veritas.</strong> (2024). <em>Certificação ISO 9001 e ISO 14001</em>. https://www.bureauveritas.pt</p>
+          <p><strong>Elkington, J.</strong> (1997). <em>Cannibals with forks: The triple bottom line of 21st century business</em>. Capstone.</p>
+          <p><strong>Global Reporting Initiative.</strong> (2021). <em>GRI Standards</em>. https://www.globalreporting.org</p>
+          <p><strong>Instituto Português da Qualidade.</strong> (2024). <em>Normas e certificação</em>. https://www.ipq.pt</p>
+          <p><strong>International Organization for Standardization.</strong> (2015). <em>ISO 9001:2015 — Quality management systems — Requirements</em>. https://www.iso.org</p>
+          <p><strong>International Organization for Standardization.</strong> (2015). <em>ISO 14001:2015 — Environmental management systems — Requirements</em>. https://www.iso.org</p>
+          <p><strong>Kaplan, R. S., & Norton, D. P.</strong> (1996). <em>The balanced scorecard: Translating strategy into action</em>. Harvard Business School Press.</p>
+          <p><strong>Mainardes, E. W., Lourenço, L., & Tontini, G.</strong> (2010). Percepções dos conceitos de qualidade e gestão pela qualidade total: estudo de caso na universidade. <em>Gestão.org, 8</em>(2), 279–297.</p>
+          <p><strong>Porter, M. E., & Kramer, M. R.</strong> (2011). Creating shared value. <em>Harvard Business Review, 89</em>(1/2), 62–77.</p>
+          <p><strong>Rios Vieira, S. R.</strong> (2022). A busca pela qualidade. <em>Clinical and Biomedical Research, 19</em>(3). https://doi.org/10.22491/2357-9730.125235</p>
+          <p><strong>Ruidiaz-Gómez, K. S., & Cacante-Caballero, J. V.</strong> (2021). Desenvolvimento histórico do conceito de qualidade de vida: uma revisão da literatura. <em>Revista Ciencia y Cuidado, 18</em>(3), 86–99. https://doi.org/10.22463/17949831.2539</p>
+          <p><strong>Saraiva, M., & Marques, C.</strong> (2015). Gestão da Qualidade. In C. Marques (Coord.), <em>Gestão — Introdução e Desenvolvimentos</em> (pp. 463–476). Edições Sílabo.</p>
+          <p><strong>SGS.</strong> (2021). <em>Quais são os principais requisitos da ISO 9001?</em> https://www.sgs.com</p>
+          <p><strong>Templum Consultoria.</strong> (2013, novembro 11). <em>O que é qualidade para você?</em> [Vídeo]. YouTube.</p>
+          <p><strong>UNIVESP.</strong> (2017, setembro 22). <em>Gestão da qualidade</em> [Vídeo]. YouTube.</p>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section id="ia" class="page">
+      <div class="container section-card">
+        <h2>Declaração de Utilização de Inteligência Artificial</h2>
+        <p>Este trabalho foi desenvolvido pelo Grupo #9 no âmbito da unidade curricular de Gestão da Qualidade e Sustentabilidade da Universidade de Évora. Durante a preparação do website, foram utilizadas ferramentas de Inteligência Artificial como apoio técnico e auxiliar ao processo de organização, estruturação e apresentação dos conteúdos.</p>
+
+        <p>A utilização de IA serviu sobretudo para apoiar a criação da estrutura HTML do site, melhorar a organização visual das páginas, rever a clareza textual e adaptar os conteúdos previamente elaborados pelo grupo para um formato digital mais apelativo e coerente. A IA também foi utilizada para auxiliar na integração de elementos multimédia, como vídeos, ligações externas e organização das secções do website.</p>
+
+        <p>Apesar deste apoio, os conteúdos académicos, os temas tratados, os guiões, os vídeos, a seleção das referências e a orientação geral do trabalho resultam das tarefas desenvolvidas pelo grupo. A Inteligência Artificial foi, por isso, utilizada como ferramenta complementar de apoio à apresentação e não como substituto do trabalho de pesquisa, reflexão e produção académica realizado pelas estudantes.</p>
+
+        <div class="quote">O grupo assume a responsabilidade final pela revisão, seleção e validação dos conteúdos apresentados neste website.</div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

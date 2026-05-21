@@ -1,0 +1,15 @@
+SITE PRONTO PARA VERCEL
+
+Para publicar:
+1. Descomprime este ZIP.
+2. Abre a pasta extraída.
+3. Confirma que o ficheiro index.html está logo dentro da pasta principal.
+4. No Vercel, faz upload desta pasta inteira.
+5. Não faças upload da pasta anterior nem de uma subpasta vazia.
+
+A raiz do projeto deve conter:
+- index.html
+- vercel.json
+- imagens
+- vídeos MP4
+- mapa conceptual
